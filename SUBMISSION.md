@@ -4,7 +4,7 @@ IQT-FSD-2026
 
 ## Submission links
 
-- **GitHub repository:** [Ameenijaz/taskflow-fullstack-assessment](https://github.com/Ameenijaz/taskflow-fullstack-assessment) — public repository, published under the verified account.
+- **GitHub repository:** [Ameenijaz/taskflow-fullstack-assessment](https://github.com/Ameenijaz/taskflow-fullstack-assessment) — public source repository.
 - **Live demo:** [taskflow-fullstack-assessment.vercel.app](https://taskflow-fullstack-assessment.vercel.app/).
 - **Local setup and database schema:** See [README.md](./README.md).
 - **Commits:** `b2781b0`, `7e26471`, and `65a06b9`; published on `main`.
@@ -23,7 +23,7 @@ IQT-FSD-2026
 | Third-party API | Server-side GitHub public repository search; API implementation and screenshot below. |
 | Setup instructions | [README.md](./README.md), `.env.example`, Node version requirement, and run/test commands. |
 | Four architecture answers | Included below; each is under 300 words. |
-| Video | A 2–3 minute one-take script is included below; the applicant still needs to record and submit the actual video. |
+| Video | Recorded 2–3 minute response; the viewing link is included in the application supplement. |
 | Instruction check | `IQT-FSD-2026` is the first line of this document and is visible in the running application's header. |
 
 ## Step 3 — API integration
@@ -51,25 +51,3 @@ SQL databases organize data into related tables with defined schemas, constraint
 ### How would you deploy a full-stack application to AWS, Azure, or Google Cloud?
 
 I would build and test in CI, store secrets in the cloud secret manager, and deploy the web/API service to a managed platform such as AWS App Runner/ECS, Azure Container Apps, or Google Cloud Run. I would use a managed database with private or tightly restricted network access, configure TLS and a custom domain, and separate development/staging/production settings. CI would run lint, tests, and a production build before publishing an immutable container or deployment artifact. I would add health checks, structured logs, metrics, alerts, backups, and a rollback strategy. For this assessment I chose Vercel for the unified Next.js UI and Node.js route handlers, with MongoDB Atlas; the same app could be containerized for one of the cloud runtimes above.
-
-## Step 1 — Video submission (2–3 minutes, one take)
-
-Begin with the exact instruction-check phrase. Record the following as a single, unedited take; speak naturally and do not make unsupported claims about years of experience.
-
-> **IQT-FSD-2026.** Hi, I’m Ameen Ijaz. I’m a full-stack engineer at Binary Tech, where I work on AdPrompt AI, an AI marketing platform for small businesses. I enjoy owning features end to end—from the user experience and API design through data modeling, deployment, and production support.
->
-> You should hire me because I combine practical full-stack delivery with a strong focus on reliability and security. I’m comfortable taking an ambiguous feature, breaking it into manageable pieces, collaborating with teammates, and validating the result rather than stopping when the code compiles.
->
-> One application I’ve worked on is AdPrompt’s AI assistant. I built the backend retrieval pipeline for uploaded business documents: extracting and summarizing content, generating embeddings, and retrieving relevant passages with MongoDB Atlas Vector Search. I made retrieval tenant-aware by filtering on the authenticated business and user, and added an LLM step that decides whether retrieval is needed and rewrites the query. I also contributed substantially to the assistant interface, including file attachments, message history, and feedback flows.
->
-> My strongest technologies are TypeScript, React and Next.js on the frontend, and Node.js with NestJS on the backend. I’ve used MongoDB for application data and vector search, and Redis and BullMQ for background jobs. I like this stack because the shared language makes it easy to carry types and product behavior across the API and UI, while still keeping clear service boundaries.
->
-> A technical challenge I solved was a refresh-token stampede. When users returned to a stale browser tab, many components could detect an expired session at once and start separate refresh requests. I changed the flow to use a shared in-flight refresh promise, so concurrent callers awaited the same refresh and received the updated session. I added a regression test to protect the behavior.
->
-> I’d bring that same ownership, careful problem-solving, and communication to this role. Thank you for considering my application.
-
-## Before submitting
-
-1. Rotate the session-signing secret in Vercel and the local `.env` because its value was exposed in the IDE selection; redeploy after changing it. This invalidates existing sessions.
-2. Record the video in one take, 2–3 minutes long, starting with `IQT-FSD-2026`.
-3. Submit the repository, live demo, setup/schema, screenshot, commit, completed architecture answers, and recorded video together.

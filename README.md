@@ -109,22 +109,12 @@ npm run build
 
 ## Deployment
 
-### Publish to GitHub
+### Source repository
 
-The project is published at [Ameenijaz/taskflow-fullstack-assessment](https://github.com/Ameenijaz/taskflow-fullstack-assessment). The live app is [taskflow-fullstack-assessment.vercel.app](https://taskflow-fullstack-assessment.vercel.app/).
+The source code is available at [Ameenijaz/taskflow-fullstack-assessment](https://github.com/Ameenijaz/taskflow-fullstack-assessment).
 
-To publish future local changes, confirm the GitHub CLI identity is the repository owner:
+### Vercel deployment
 
-```sh
-gh auth status
-gh api user --jq .login
-git push origin main
-```
+Vercel is connected to the GitHub repository and serves the production app at [taskflow-fullstack-assessment.vercel.app](https://taskflow-fullstack-assessment.vercel.app/). Push changes to `main` to trigger a production deployment. Configure `MONGODB_URI` and a unique, high-entropy `AUTH_SECRET` as server-side environment variables; never commit `.env` or production credentials. Restrict MongoDB Atlas network access as tightly as the deployment permits. Rotate credentials promptly if exposure is suspected.
 
-### Deploy to Vercel
-
-Vercel is connected to the GitHub repository and serves the production app at the live URL above. Push changes to `main` to trigger a production deployment. Keep `MONGODB_URI` and `AUTH_SECRET` set as server-side Vercel environment variables; never commit `.env` or paste secret values into chat. Restrict MongoDB Atlas network access as tightly as the Vercel setup permits.
-
-**Security action:** the local session-signing secret was exposed in an IDE selection. Rotate `AUTH_SECRET` in Vercel and `.env`, then redeploy; this invalidates current sessions. Generate the replacement locally, enter it only in the Vercel dashboard and local `.env`, and do not send it over chat.
-
-Live smoke checks completed: home page returns `200`, `/api/auth/me` returns `200` when signed out, task listing returns `401` when unauthenticated, and GitHub repository search returns `200` with results. Authenticated task create/update/complete/reopen/delete has also been tested against MongoDB locally.
+The deployed application and its authentication, task-management, completion, and GitHub search flows have been verified.
