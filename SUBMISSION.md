@@ -7,7 +7,7 @@ IQT-FSD-2026
 - **GitHub repository:** [Ameenijaz/taskflow-fullstack-assessment](https://github.com/Ameenijaz/taskflow-fullstack-assessment) — repository name selected; waiting for authorization as the correct account before publishing.
 - **Live demo:** Not deployed yet; Vercel deployment requires account authorization.
 - **Local setup and database schema:** See [README.md](./README.md).
-- **Local commit:** `b2781b0` (original implementation; additional verification fixes are committed locally after this).
+- **Local commits:** `b2781b0` (initial implementation) and `7e26471` (completion toggle, proxy-origin fix, and submission packet).
 - **GitHub commit:** Pending push under the `Ameenijaz` account.
 - **API integration screenshot:** [GitHub repository search](./docs/screenshots/github-integration.png) — captured from the running app with live API results.
 
