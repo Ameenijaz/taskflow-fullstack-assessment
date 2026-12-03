@@ -31,8 +31,9 @@ describe("request validation", () => {
     });
   });
 
-  it("accepts false as a task update and rejects an empty patch", () => {
+  it("accepts both completion states and rejects an empty patch", () => {
     expect(updateTaskSchema.safeParse({ completed: false }).success).toBe(true);
+    expect(updateTaskSchema.safeParse({ completed: true }).success).toBe(true);
     expect(updateTaskSchema.safeParse({}).success).toBe(false);
   });
 });

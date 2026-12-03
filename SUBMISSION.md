@@ -4,18 +4,34 @@ IQT-FSD-2026
 
 ## Submission links
 
-- **GitHub repository:** Add after publishing the repository.
-- **Live demo:** Add after deployment to Vercel.
+- **GitHub repository:** [Ameenijaz/taskflow-fullstack-assessment](https://github.com/Ameenijaz/taskflow-fullstack-assessment) — repository name selected; waiting for authorization as the correct account before publishing.
+- **Live demo:** Not deployed yet; Vercel deployment requires account authorization.
 - **Local setup and database schema:** See [README.md](./README.md).
-- **Git commit:** Add the published commit link after pushing to GitHub.
+- **Local commit:** `b2781b0` (original implementation; additional verification fixes are committed locally after this).
+- **GitHub commit:** Pending push under the `Ameenijaz` account.
 - **API integration screenshot:** [GitHub repository search](./docs/screenshots/github-integration.png) — captured from the running app with live API results.
+
+## Assessment requirement checklist
+
+| Requirement | Implementation / evidence |
+|---|---|
+| Responsive task interface | Responsive Next.js/React UI with task list, loading/empty/error states, filters, and mobile layout. |
+| Add, edit, delete tasks | Task composer and edit/delete controls connected to protected REST endpoints. |
+| Mark task complete | Accessible checkbox updates completion immediately, persists via `PATCH`, and rolls back with an error if saving fails. Tested both directions in the browser against MongoDB. |
+| REST API | `GET`/`POST /api/tasks`, `PATCH`/`DELETE /api/tasks/:id`; authentication and ownership enforced server-side. |
+| Database and schema | MongoDB/Mongoose `users` and `tasks` models, ownership reference, timestamps, and compound task-list index; details in [README.md](./README.md). |
+| Third-party API | Server-side GitHub public repository search; API implementation and screenshot below. |
+| Setup instructions | [README.md](./README.md), `.env.example`, Node version requirement, and run/test commands. |
+| Four architecture answers | Included below; each is under 300 words. |
+| Video | A 2–3 minute one-take script is included below; the applicant still needs to record and submit the actual video. |
+| Instruction check | `IQT-FSD-2026` is the first line of this document and is visible in the running application's header. |
 
 ## Step 3 — API integration
 
 - **API used:** GitHub REST API, `GET https://api.github.com/search/repositories`.
 - **Implementation:** The app sends a bounded repository query to its own `/api/github/repos` route. That server-side route calls GitHub, requests the top five repositories by stars, maps the fields used by the interface, applies an eight-second timeout, and returns a user-friendly error on rate limit or upstream failure. The browser never calls a third-party endpoint with a secret; GitHub's public unauthenticated search requires no token for this demo.
 - **Screenshot:** [GitHub integration screenshot](./docs/screenshots/github-integration.png), captured after searching for `nextjs` in the running app.
-- **Commit:** Add the GitHub commit URL after publishing.
+- **Commit:** GitHub commit URL is pending the authorized push.
 
 ## Step 4 — Code review and architecture answers
 
@@ -53,7 +69,7 @@ Begin with the exact instruction-check phrase. Record the following as a single,
 
 ## Before submitting
 
-1. Replace the repository, demo, and commit placeholders with real published links.
-2. Re-capture the GitHub integration screenshot if the app UI or integration changes.
-3. Configure MongoDB Atlas and confirm Vercel deployment if account access is available.
+1. Publish the local commits to the planned GitHub repository under the verified `Ameenijaz` account.
+2. Deploy to Vercel and add the resulting live demo URL.
+3. Configure MongoDB Atlas and confirm the deployed app can register, sign in, and persist user-owned tasks.
 4. Record the video in one take, 2–3 minutes long, starting with `IQT-FSD-2026`.

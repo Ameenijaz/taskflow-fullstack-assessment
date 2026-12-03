@@ -93,7 +93,7 @@ Compound index: `{ userId: 1, completed: 1, updatedAt: -1 }`, to support per-use
 
 - Passwords are hashed with bcrypt; request bodies are schema-validated and password size is limited to bcrypt's 72-byte input limit.
 - Sessions are signed, seven-day JWTs stored in `HttpOnly`, `SameSite=Strict` cookies (`Secure` in production); secrets are read only on the server.
-- Mutations reject cross-site fetches and mismatched `Origin` headers. Every task query includes the authenticated owner's ID.
+- Mutations reject cross-site fetches and mismatched `Origin` headers. The origin check recognizes reverse-proxy forwarded host/protocol headers so same-site browser requests continue to work behind Vercel or a local proxy. Every task query includes the authenticated owner's ID.
 - Response security headers include `nosniff`, frame denial, a strict referrer policy, and a restrictive Permissions Policy.
 - GitHub search is proxied through a fixed server-side endpoint with bounded query size, timeout, and upstream error handling.
 - For a production launch, add distributed rate limiting/monitoring for authentication endpoints, configure TLS and secure database network access, and follow the deployment provider's secret-management guidance.
@@ -109,4 +109,30 @@ npm run build
 
 ## Deployment
 
-Import the repository into Vercel, configure `MONGODB_URI` and `AUTH_SECRET` for the deployment environment, and deploy. Configure MongoDB Atlas network access for the selected Vercel plan/integration; avoid an unrestricted public database allowlist. A live deployment requires the relevant Vercel and MongoDB accounts.
+### Publish to GitHub
+
+The intended repository is `https://github.com/Ameenijaz/taskflow-fullstack-assessment`. The local project is committed, but publishing requires authorization to the correct GitHub account.
+
+1. Sign in at [github.com](https://github.com) as `Ameenijaz` and create a **public** repository named `taskflow-fullstack-assessment`. Do not initialize it with another README, license, or `.gitignore`; this local repository already has a commit history.
+2. Authenticate Git from your own terminal with the GitHub CLI browser device flow:
+
+   ```sh
+   brew install gh
+   gh auth login --hostname github.com --git-protocol https --web
+   gh auth status
+   gh api user --jq .login
+   ```
+
+   Complete the browser authorization while signed in as `Ameenijaz`. Confirm the last command prints exactly `Ameenijaz` before pushing. Do not paste passwords, access tokens, or device codes into chat.
+3. From this project directory, connect and push:
+
+   ```sh
+   git remote add origin https://github.com/Ameenijaz/taskflow-fullstack-assessment.git
+   git push -u origin main
+   ```
+
+The GitHub MCP connection available in this workspace identified itself as a different account (`ameenijaz07`), so it was not used to publish anything to your account. Signing into a GitHub web page alone does not change that separate integration identity.
+
+### Deploy to Vercel
+
+After publishing, import the repository into Vercel. In the Vercel project settings, add `MONGODB_URI` and `AUTH_SECRET` as server-side environment variables for the deployment environment, then deploy. Configure MongoDB Atlas network access for the selected Vercel plan/integration; avoid an unrestricted public database allowlist. Never commit `.env` or paste secret values into chat. After deploying, test registration, sign-in, task create/edit/delete, completion and reopening, and the GitHub integration at the live URL.

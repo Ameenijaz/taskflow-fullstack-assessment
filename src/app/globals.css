@@ -967,27 +967,47 @@ input:focus-visible {
   border-bottom: 1px solid #f0f1ed;
 }
 
-.completion-button {
+.completion-checkbox {
   display: grid;
-  width: 26px;
-  height: 26px;
+  width: 21px;
+  height: 21px;
   flex: 0 0 auto;
-  place-items: center;
-  border: 0;
+  place-content: center;
+  appearance: none;
+  border: 1.5px solid #c3cbc3;
   border-radius: 50%;
-  color: #c3cbc3;
   background: transparent;
   cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
 }
 
-.completion-button:hover {
-  color: #719775;
+.completion-checkbox::before {
+  width: 9px;
+  height: 5px;
+  transform: translateY(-1px) rotate(-45deg) scale(0);
+  border-bottom: 1.7px solid #fff;
+  border-left: 1.7px solid #fff;
+  content: "";
+  transition: transform 120ms ease;
+}
+
+.completion-checkbox:hover:not(:disabled) {
+  border-color: #719775;
   background: #f1f6f0;
 }
 
-.completion-button.checked {
-  color: #fff;
+.completion-checkbox:checked {
+  border-color: #78a07b;
   background: #78a07b;
+}
+
+.completion-checkbox:checked::before {
+  transform: translateY(-1px) rotate(-45deg) scale(1);
+}
+
+.completion-checkbox:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .task-copy {

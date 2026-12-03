@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   Check,
   CheckCircle2,
-  Circle,
   Code2,
   GitBranch,
   LoaderCircle,
@@ -19,7 +18,14 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { type FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import {
+  type FormEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Link from "next/link";
 
 type User = { id: string; name: string; email: string };
@@ -80,6 +86,10 @@ export default function Home() {
   const [taskError, setTaskError] = useState("");
   const [taskForm, setTaskForm] = useState({ title: "", description: "" });
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [togglingTaskIds, setTogglingTaskIds] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const togglingTaskIdsRef = useRef(new Set<string>());
   const [filter, setFilter] = useState<"all" | "open" | "completed">("all");
 
   const [repoQuery, setRepoQuery] = useState("nextjs");
@@ -209,16 +219,36 @@ export default function Home() {
   }
 
   async function toggleTask(task: Task) {
+    if (togglingTaskIdsRef.current.has(task.id)) return;
+
+    const completed = !task.completed;
+    togglingTaskIdsRef.current.add(task.id);
+    setTogglingTaskIds(new Set(togglingTaskIdsRef.current));
+    setTasks((current) =>
+      current.map((item) =>
+        item.id === task.id ? { ...item, completed } : item,
+      ),
+    );
+    setTaskError("");
+
     try {
       const result = await apiRequest<{ task: Task }>(`/api/tasks/${task.id}`, {
         method: "PATCH",
-        body: JSON.stringify({ completed: !task.completed }),
+        body: JSON.stringify({ completed }),
       });
       setTasks((current) =>
         current.map((item) => (item.id === task.id ? result.task : item)),
       );
     } catch (error) {
+      setTasks((current) =>
+        current.map((item) =>
+          item.id === task.id ? { ...item, completed: task.completed } : item,
+        ),
+      );
       setTaskError(error instanceof Error ? error.message : "Could not update your task.");
+    } finally {
+      togglingTaskIdsRef.current.delete(task.id);
+      setTogglingTaskIds(new Set(togglingTaskIdsRef.current));
     }
   }
 
@@ -260,7 +290,7 @@ export default function Home() {
           <span>taskflow<span className="brand-period">.</span></span>
         </Link>
         <div className="topbar-right">
-          <span className="status-pill"><span className="status-dot" /> Workspace ready</span>
+          <span className="status-pill"><span className="status-dot" /> IQT-FSD-2026</span>
           {user ? (
             <div className="profile-menu">
               <span className="avatar">{initials(user.name)}</span>
@@ -383,13 +413,14 @@ export default function Home() {
                 ) : visibleTasks.length ? (
                   visibleTasks.map((task) => (
                     <article className={`task-row ${task.completed ? "task-completed" : ""}`} key={task.id}>
-                      <button
-                        className={`completion-button ${task.completed ? "checked" : ""}`}
-                        onClick={() => void toggleTask(task)}
+                      <input
+                        className="completion-checkbox"
+                        type="checkbox"
+                        checked={task.completed}
+                        disabled={togglingTaskIds.has(task.id)}
+                        onChange={() => void toggleTask(task)}
                         aria-label={task.completed ? `Mark ${task.title} as not completed` : `Mark ${task.title} as completed`}
-                      >
-                        {task.completed ? <Check size={15} strokeWidth={3} /> : <Circle size={21} />}
-                      </button>
+                      />
                       <div className="task-copy">
                         <div className="task-title">{task.title}</div>
                         {task.description && <p>{task.description}</p>}
