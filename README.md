@@ -111,28 +111,20 @@ npm run build
 
 ### Publish to GitHub
 
-The intended repository is `https://github.com/Ameenijaz/taskflow-fullstack-assessment`. The local project is committed, but publishing requires authorization to the correct GitHub account.
+The project is published at [Ameenijaz/taskflow-fullstack-assessment](https://github.com/Ameenijaz/taskflow-fullstack-assessment). The live app is [taskflow-fullstack-assessment.vercel.app](https://taskflow-fullstack-assessment.vercel.app/).
 
-1. Sign in at [github.com](https://github.com) as `Ameenijaz` and create a **public** repository named `taskflow-fullstack-assessment`. Do not initialize it with another README, license, or `.gitignore`; this local repository already has a commit history.
-2. Authenticate Git from your own terminal with the GitHub CLI browser device flow:
+To publish future local changes, confirm the GitHub CLI identity is the repository owner:
 
-   ```sh
-   brew install gh
-   gh auth login --hostname github.com --git-protocol https --web
-   gh auth status
-   gh api user --jq .login
-   ```
-
-   Complete the browser authorization while signed in as `Ameenijaz`. Confirm the last command prints exactly `Ameenijaz` before pushing. Do not paste passwords, access tokens, or device codes into chat.
-3. From this project directory, connect and push:
-
-   ```sh
-   git remote add origin https://github.com/Ameenijaz/taskflow-fullstack-assessment.git
-   git push -u origin main
-   ```
-
-The GitHub MCP connection available in this workspace identified itself as a different account (`ameenijaz07`), so it was not used to publish anything to your account. Signing into a GitHub web page alone does not change that separate integration identity.
+```sh
+gh auth status
+gh api user --jq .login
+git push origin main
+```
 
 ### Deploy to Vercel
 
-After publishing, import the repository into Vercel. In the Vercel project settings, add `MONGODB_URI` and `AUTH_SECRET` as server-side environment variables for the deployment environment, then deploy. Configure MongoDB Atlas network access for the selected Vercel plan/integration; avoid an unrestricted public database allowlist. Never commit `.env` or paste secret values into chat. After deploying, test registration, sign-in, task create/edit/delete, completion and reopening, and the GitHub integration at the live URL.
+Vercel is connected to the GitHub repository and serves the production app at the live URL above. Push changes to `main` to trigger a production deployment. Keep `MONGODB_URI` and `AUTH_SECRET` set as server-side Vercel environment variables; never commit `.env` or paste secret values into chat. Restrict MongoDB Atlas network access as tightly as the Vercel setup permits.
+
+**Security action:** the local session-signing secret was exposed in an IDE selection. Rotate `AUTH_SECRET` in Vercel and `.env`, then redeploy; this invalidates current sessions. Generate the replacement locally, enter it only in the Vercel dashboard and local `.env`, and do not send it over chat.
+
+Live smoke checks completed: home page returns `200`, `/api/auth/me` returns `200` when signed out, task listing returns `401` when unauthenticated, and GitHub repository search returns `200` with results. Authenticated task create/update/complete/reopen/delete has also been tested against MongoDB locally.

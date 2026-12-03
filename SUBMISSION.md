@@ -4,11 +4,11 @@ IQT-FSD-2026
 
 ## Submission links
 
-- **GitHub repository:** [Ameenijaz/taskflow-fullstack-assessment](https://github.com/Ameenijaz/taskflow-fullstack-assessment) — repository name selected; waiting for authorization as the correct account before publishing.
-- **Live demo:** Not deployed yet; Vercel deployment requires account authorization.
+- **GitHub repository:** [Ameenijaz/taskflow-fullstack-assessment](https://github.com/Ameenijaz/taskflow-fullstack-assessment) — public repository, published under the verified account.
+- **Live demo:** [taskflow-fullstack-assessment.vercel.app](https://taskflow-fullstack-assessment.vercel.app/).
 - **Local setup and database schema:** See [README.md](./README.md).
-- **Local commits:** `b2781b0` (initial implementation) and `7e26471` (completion toggle, proxy-origin fix, and submission packet).
-- **GitHub commit:** Pending push under the `Ameenijaz` account.
+- **Commits:** `b2781b0`, `7e26471`, and `65a06b9`; published on `main`.
+- **GitHub commit showing the API integration:** [b2781b0](https://github.com/Ameenijaz/taskflow-fullstack-assessment/commit/b2781b0).
 - **API integration screenshot:** [GitHub repository search](./docs/screenshots/github-integration.png) — captured from the running app with live API results.
 
 ## Assessment requirement checklist
@@ -31,7 +31,8 @@ IQT-FSD-2026
 - **API used:** GitHub REST API, `GET https://api.github.com/search/repositories`.
 - **Implementation:** The app sends a bounded repository query to its own `/api/github/repos` route. That server-side route calls GitHub, requests the top five repositories by stars, maps the fields used by the interface, applies an eight-second timeout, and returns a user-friendly error on rate limit or upstream failure. The browser never calls a third-party endpoint with a secret; GitHub's public unauthenticated search requires no token for this demo.
 - **Screenshot:** [GitHub integration screenshot](./docs/screenshots/github-integration.png), captured after searching for `nextjs` in the running app.
-- **Commit:** GitHub commit URL is pending the authorized push.
+- **Commit:** [Initial implementation containing the GitHub API integration](https://github.com/Ameenijaz/taskflow-fullstack-assessment/commit/b2781b0).
+- **Live verification:** GitHub search returned repository results from the deployed application.
 
 ## Step 4 — Code review and architecture answers
 
@@ -69,7 +70,6 @@ Begin with the exact instruction-check phrase. Record the following as a single,
 
 ## Before submitting
 
-1. Publish the local commits to the planned GitHub repository under the verified `Ameenijaz` account.
-2. Deploy to Vercel and add the resulting live demo URL.
-3. Configure MongoDB Atlas and confirm the deployed app can register, sign in, and persist user-owned tasks.
-4. Record the video in one take, 2–3 minutes long, starting with `IQT-FSD-2026`.
+1. Rotate the session-signing secret in Vercel and the local `.env` because its value was exposed in the IDE selection; redeploy after changing it. This invalidates existing sessions.
+2. Record the video in one take, 2–3 minutes long, starting with `IQT-FSD-2026`.
+3. Submit the repository, live demo, setup/schema, screenshot, commit, completed architecture answers, and recorded video together.
